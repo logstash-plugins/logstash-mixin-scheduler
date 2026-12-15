@@ -21,6 +21,10 @@ Gem::Specification.new do |s|
   # dependency conflicts with plugins that rely on rufus directly.
   s.add_runtime_dependency 'rufus-scheduler', '>= 3.0.9'
 
+  # rufus-scheduler loads time zone data through tzinfo. Hosts without system
+  # zoneinfo (Windows, the Logstash docker image) need it bundled.
+  s.add_runtime_dependency 'tzinfo-data'
+
   s.add_development_dependency 'logstash-devutils'
   s.add_development_dependency 'logstash-codec-plain'
   s.add_development_dependency 'rspec', '~> 3.9'
